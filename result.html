@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Final Result - MindCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">MindCare AI</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="report.html">Reports</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2 id="user-greeting">Stress Analysis Result</h2>
+            <hr style="margin: 1.5rem 0; border: none; border-top: 1px solid #e2e8f0;">
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center;">
+                <div style="text-align: left;">
+                    <p style="margin-bottom: 10px;"><strong>Detected Emotion:</strong> <span id="emotion">-</span></p>
+                    <p style="margin-bottom: 10px;"><strong>Facial Stress Score:</strong> <span id="facial-score">-</span>%</p>
+                    <p style="margin-bottom: 10px;"><strong>Questionnaire Score:</strong> <span id="q-score">-</span>%</p>
+                    <div style="margin-top: 1.5rem; padding: 1.5rem; border-radius: 15px;" id="status-box">
+                        <h3 id="stress-level">Low Stress</h3>
+                        <p id="recommendation" style="font-size: 0.95rem; margin-top: 10px;">Recommendation goes here...</p>
+                    </div>
+                </div>
+
+                <div class="meter-container">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring__circle-bg" stroke="#e2e8f0" stroke-width="12" fill="transparent" r="80" cx="100" cy="100"/>
+                        <circle id="progress-circle" class="progress-ring__circle" stroke="var(--primary)" stroke-width="12" stroke-dasharray="502.65" stroke-dashoffset="502.65" stroke-linecap="round" fill="transparent" r="80" cx="100" cy="100"/>
+                    </svg>
+                    <div class="meter-text"><span id="final-percentage">0</span>%</div>
+                    <p style="margin-top: 10px; font-weight: 600; color: var(--text-muted);">Final Stress Score</p>
+                </div>
+            </div>
+
+            <!-- New Wellness Section (Appended) -->
+            <div id="wellness-module" style="margin-top: 2.5rem; padding: 2rem; background: #f8fafc; border-radius: 15px; border-left: 5px solid var(--primary); text-align: left; animation: fadeIn 0.8s ease-out;">
+                <h3 style="color: var(--text-dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                    Stress Reduction & Mental Wellness Suggestions
+                </h3>
+                <div id="wellness-content" style="background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); margin-bottom: 1.5rem;">
+                    <!-- Dynamically populated suggestions -->
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div style="background: #e0f2fe; padding: 1rem; border-radius: 10px;">
+                        <h4 style="color: #0369a1; margin-bottom: 0.5rem; font-size: 1rem; display: flex; align-items: center; gap: 5px;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                            Daily Relief Checklist
+                        </h4>
+                        <ul style="list-style-position: inside; color: #0c4a6e; font-size: 0.9rem; margin-left: 0.2rem;">
+                            <li>Drink 8 glasses of water</li>
+                            <li>Stretch for 5 minutes</li>
+                            <li>Take 3 deep breaths</li>
+                        </ul>
+                    </div>
+                    <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; background: #fef3c7; padding: 1rem; border-radius: 10px; gap: 10px; text-align: center;">
+                        <h4 style="color: #92400e; font-size: 1rem; margin: 0;">Quick 2-Min Relaxation</h4>
+                        <button onclick="alert('Breathing Exercise:\n\n1. Breathe in for 4 seconds...\n2. Hold for 4 seconds...\n3. Exhale for 6 seconds...\n\nRepeat 5 times.')" class="btn" style="background: #f59e0b; color: white; border: none; padding: 8px 16px; font-size: 0.9rem; width: 100%;">Start Breathing</button>
+                    </div>
+                </div>
+                
+                <div id="emergency-support" class="hidden" style="margin-top: 1rem; background: #fee2e2; border-left: 4px solid #ef4444; padding: 1rem; border-radius: 8px;">
+                    <h4 style="color: #991b1b; margin-bottom: 5px; display: flex; align-items: center; gap: 5px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        Need Help? Emergency Support
+                    </h4>
+                    <p style="color: #7f1d1d; font-size: 0.9rem;">Please reach out to a mental health professional immediately or contact a local helpline. You are not alone.</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2.5rem; display: flex; gap: 1rem; justify-content: center;">
+                <a href="index.html" class="btn btn-primary">Start New Session</a>
+                <a href="report.html" class="btn btn-outline">View History</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function loadResult() {
+            try {
+                const response = await fetch('/api/current-result');
+                if (!response.ok) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+                const data = await response.json();
+                
+                document.getElementById('user-greeting').textContent = `Stress Analysis for ${data.name}`;
+                document.getElementById('emotion').textContent = data.facialEmotion;
+                document.getElementById('facial-score').textContent = data.facialScore;
+                document.getElementById('q-score').textContent = data.questionnaireScore;
+                document.getElementById('final-percentage').textContent = data.finalScore;
+                document.getElementById('stress-level').textContent = data.stressLevel;
+                document.getElementById('recommendation').textContent = data.recommendation;
+
+                // Update Progress Ring
+                const circle = document.getElementById('progress-circle');
+                const radius = circle.r.baseVal.value;
+                const circumference = 2 * Math.PI * radius;
+                const offset = circumference - (data.finalScore / 100) * circumference;
+                circle.style.strokeDashoffset = offset;
+
+                // Update Status Color
+                const statusBox = document.getElementById('status-box');
+                const score = parseFloat(data.finalScore);
+                if (score <= 35) {
+                    statusBox.style.background = '#dcfce7';
+                    statusBox.style.color = '#166534';
+                    circle.style.stroke = '#22c55e';
+                } else if (score <= 70) {
+                    statusBox.style.background = '#fef3c7';
+                    statusBox.style.color = '#92400e';
+                    circle.style.stroke = '#f59e0b';
+                } else {
+                    statusBox.style.background = '#fee2e2';
+                    statusBox.style.color = '#991b1b';
+                    circle.style.stroke = '#ef4444';
+                }
+
+                // --- Wellness Module Logic ---
+                const wellnessContent = document.getElementById('wellness-content');
+                const emergencySupport = document.getElementById('emergency-support');
+                const wellnessModule = document.getElementById('wellness-module');
+                
+                emergencySupport.classList.add('hidden'); // Reset visibility
+
+                if (score <= 35) {
+                    wellnessModule.style.borderLeftColor = '#22c55e'; // Success Green
+                    wellnessContent.innerHTML = `
+                        <h4 style="color: #166534; margin-bottom: 10px;">Keep it up! Basic Wellness Maintenance</h4>
+                        <ul style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; padding-left: 1.5rem;">
+                            <li><strong>Positive Thinking:</strong> Maintain your positive outlook and practice gratitude.</li>
+                            <li><strong>Physical Activity:</strong> Continue with light exercises or daily walks to stay active.</li>
+                            <li><strong>Screen Time:</strong> Remember to take short breaks from screens every hour.</li>
+                        </ul>
+                    `;
+                } else if (score <= 60) {
+                    wellnessModule.style.borderLeftColor = '#f59e0b'; // Warning Yellow
+                    wellnessContent.innerHTML = `
+                        <h4 style="color: #92400e; margin-bottom: 10px;">Find Your Balance: Calming & Routine Tips</h4>
+                        <ul style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; padding-left: 1.5rem;">
+                            <li><strong>Time Management:</strong> Prioritize tasks and avoid overwhelming your schedule.</li>
+                            <li><strong>Simple Breathing:</strong> Practice deep belly breathing twice a day.</li>
+                            <li><strong>Sleep Improvement:</strong> Try to get 7-8 hours of sleep and avoid screens before bed.</li>
+                        </ul>
+                    `;
+                } else if (score <= 80) {
+                    wellnessModule.style.borderLeftColor = '#f97316'; // Orange
+                    wellnessContent.innerHTML = `
+                        <h4 style="color: #c2410c; margin-bottom: 10px;">Time to Relax: Mental & Social Support</h4>
+                        <ul style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; padding-left: 1.5rem;">
+                            <li><strong>Meditation Suggestions:</strong> Engage in 10-15 minutes of guided mindfulness meditation daily.</li>
+                            <li><strong>Social Support:</strong> Talk with friends, family, or a trusted individual about your feelings.</li>
+                            <li><strong>Digital Detox:</strong> Significantly reduce screen time, especially social media, to lower anxiety.</li>
+                        </ul>
+                    `;
+                } else {
+                    wellnessModule.style.borderLeftColor = '#ef4444'; // Danger Red
+                    wellnessContent.innerHTML = `
+                        <h4 style="color: #991b1b; margin-bottom: 10px;">Urgent Action Recommended</h4>
+                        <ul style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; padding-left: 1.5rem;">
+                            <li><strong>Professional Help:</strong> We strongly advise speaking with a counselor, therapist, or doctor immediately.</li>
+                            <li><strong>Support System:</strong> Do not isolate yourself; stay close to family or a trusted support network.</li>
+                            <li><strong>Self-Care:</strong> Drop non-essential responsibilities right now and focus purely on your well-being.</li>
+                        </ul>
+                    `;
+                    emergencySupport.classList.remove('hidden');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+        loadResult();
+    </script>
+</body>
+</html>

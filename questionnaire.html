@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychological Questionnaire - MindCare</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="logo">MindCare AI</div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="report.html">Reports</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h2>Psychological Stress Assessment</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Please answer the following questions based on how you have felt over the last month.</p>
+            
+            <form id="questionnaireForm">
+                <div id="questions-container">
+                    <!-- Questions will be injected here -->
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 2rem;">Calculate Final Stress Level</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "How often have you been upset because of something that happened unexpectedly?",
+            "How often have you felt that you were unable to control the important things in your life?",
+            "How often have you felt nervous and 'stressed'?",
+            "How often have you felt confident about your ability to handle your personal problems?",
+            "How often have you felt that things were going your way?",
+            "How often have you found that you could not cope with all the things that you had to do?",
+            "How often have you been able to control irritations in your life?",
+            "How often have you felt that you were on top of things?",
+            "How often have you been angered because of things that were outside of your control?",
+            "How often have you felt difficulties were piling up so high that you could not overcome them?"
+        ];
+
+        const container = document.getElementById('questions-container');
+
+        questions.forEach((q, index) => {
+            const qCard = document.createElement('div');
+            qCard.className = 'question-card';
+            qCard.innerHTML = `
+                <p><strong>Q${index + 1}:</strong> ${q}</p>
+                <div class="options-group">
+                    <label class="option-item"><input type="radio" name="q${index}" value="0" required> Never</label>
+                    <label class="option-item"><input type="radio" name="q${index}" value="3"> Sometimes</label>
+                    <label class="option-item"><input type="radio" name="q${index}" value="7"> Often</label>
+                    <label class="option-item"><input type="radio" name="q${index}" value="10"> Always</label>
+                </div>
+            `;
+            container.appendChild(qCard);
+        });
+
+        document.getElementById('questionnaireForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            let totalScore = 0;
+            for (let i = 0; i < questions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                totalScore += parseInt(selected.value);
+            }
+
+            try {
+                const response = await fetch('/api/questionnaire', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ score: totalScore })
+                });
+                if (response.ok) {
+                    window.location.href = 'result.html';
+                }
+            } catch (err) {
+                alert('Error submitting questionnaire');
+            }
+        });
+    </script>
+</body>
+</html>
